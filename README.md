@@ -24,14 +24,20 @@ the RTP (return to player), 95% in MysticWheel. For example, one possible wheel:
 
 | Sector | Size | Wins | Multiplier | Average return of 1 € |
 |---|---|---|---|---|
-| 1 | 180° | 50.0% of spins | x1.90 | 0.950 € |
-| 2 | 108° | 30.0% | x3.16 | 0.948 € |
-| 3 | 65.16° | 18.1% | x5.24 | 0.948 € |
-| 4 | 6.84° | 1.9% | x50.00 | 0.950 € |
+| 1 | 180.00° | 50.00% of spins | x1.90 | 0.9500 € |
+| 2 | 108.23° | 30.06% | x3.16 | 0.9500 € |
+| 3 | 48.86° | 13.57% | x7.00 | 0.9500 € |
+| 4 | 22.92° | 6.37% | x14.92 | 0.9497 € |
 
-Multipliers are rounded **down** to the hundredth, so the return is never above the RTP. All
-of this is integer arithmetic: sizes in millionths of a degree (a wheel totals 360,000,000),
-multipliers in hundredths, money in cents. No floating-point rounding decides any amount.
+Multipliers are rounded **down** to the hundredth, so the return is never above the RTP.
+Rounding down alone would leave most sectors a little below it (sector 2 at exactly 30%
+would get x3.16 and return 0.948 €), so every sector but the last is then grown to the
+largest size that keeps its multiplier: 30.06% instead of 30%, and the sector returns the
+RTP. The last sector fills what is left, so it returns slightly less (sector 4 above).
+
+All of this is integer arithmetic: sizes in millionths of a degree (a wheel totals
+360,000,000), multipliers in hundredths, money in cents. No floating-point rounding decides
+any amount.
 
 A game is defined in one file, `cpp/games/<Name>.cpp`: its RTP, the smallest and largest
 multiplier, and how many sectors a wheel may have. An invalid definition (for example one
