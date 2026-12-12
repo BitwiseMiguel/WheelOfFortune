@@ -281,3 +281,23 @@ try:
 finally:
     lib.wof_destroy(game)
 ```
+
+## From Python, with the game's own package
+
+The game's Python code does not call these functions directly: the package `py/wof` wraps
+them, declares every type, checks every number before it reaches the library (ctypes would
+silently turn -1 into 4294967295), and turns status codes into exceptions.
+
+```python
+from wof import open_library
+
+library = open_library()  # the library built by make, or WOF_LIBRARY, or a path
+with library.new_game() as game:  # unpredictable; new_game(seed=42) for tests
+    wheel = game.new_wheel(3)
+    winner = game.spin()
+    won = game.payout(500, wheel.sectors[winner].multiplier_x100)  # cents
+```
+
+`open_library(mock=True)` gives a pure-Python stand-in that follows the same rules, to work on
+the interface without a C++ compiler. It is never used unless asked for: a library that cannot
+be found or loaded is an error.
