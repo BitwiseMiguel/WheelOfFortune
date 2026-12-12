@@ -1,0 +1,62 @@
+# --- Build output of this project --------------------------------------------
+# Everything the Makefile produces goes into build/ (objects, dependency files,
+# the game library and the test program), so deleting it is always safe.
+/build/
+
+# --- Compiler output, in case something is built outside build/ -------------
+# Object files
+*.o
+*.obj
+# Dependency files written by -MMD
+*.d
+# Precompiled headers
+*.gch
+*.pch
+# Static and shared libraries
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+# Executables and debug symbols
+*.exe
+*.out
+*.app
+*.pdb
+*.ilk
+*.dSYM/
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Game data ----------------------------------------------------------------
+# The player's balance is personal data, not source code. By default the game keeps
+# it outside the repository; these lines stop a copy from being committed by mistake.
+balance.json
+*.bin
+
+# --- Tools --------------------------------------------------------------------
+# Profiling and coverage
+gmon.out
+*.gcno
+*.gcda
+*.gcov
+perf.data*
+
+# --- Editors and IDEs ---------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.cache/
+compile_commands.json
+
+# --- Operating systems --------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
