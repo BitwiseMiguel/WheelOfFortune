@@ -15,8 +15,9 @@ project, what a change needs before it is merged, and the conventions the code f
    ```
 3. Make your change, add or update tests, and run them again.
 
-You need a C++20 compiler (g++ 11+ or clang++ 14+), GNU `make`, Python 3.10+ and, ideally,
-`clang-format`. On Windows, use an MSYS2 or Git Bash shell with MinGW.
+You need a C++20 compiler (g++ 11+ or clang++ 14+), GNU `make`, Python 3.10+ with the
+packages of `py/requirements.txt` and, ideally, `clang-format`. On Windows, use an MSYS2 or
+Git Bash shell with MinGW.
 
 ## Before opening a pull request
 
@@ -35,6 +36,14 @@ Every change must pass this checklist:
 - [ ] Public functions and classes have a short comment explaining what they do.
 - [ ] If the change affects how the game is built, played or used from another program,
       `README.md` and `docs/` are updated.
+
+GitHub Actions runs most of this checklist automatically on every push to Master and every
+pull request (`.github/workflows/ci.yml`): the C++ tests with g++ and clang on Linux, Apple
+clang on macOS and MSYS2 g++ on Windows, in debug and release, with warnings as errors; the
+same under the sanitizers on Linux; the Python tests on all three systems (the window tests on
+Linux, with a virtual display, and on Windows); and the formatting and `pyflakes` checks. A
+pull request is merged only when every job is green. The CI uses the clang-format of Ubuntu
+24.04 (version 18); another version may format a few lines differently.
 
 ## Code conventions
 
@@ -63,6 +72,10 @@ These rules protect the fairness of the game. A change that breaks one of them i
   `200.99999999999997` in floating point, and rounding it down loses a cent.
 - **Every random number comes from the class `wof::RNG`** (`cpp/include/wof/rng.hpp`). Never use
   `rand()`, `std::random_device`, the `<random>` engines or Python's `random` in the game itself.
+  The one exception is the mock (`py/wof/mock.py`), a stand-in for development only.
+- **The mock follows the same rules as the library.** A change to the rules in
+  `cpp/src/game.cpp` must be made in `py/wof/mock.py` too: the tests in `py/tests/` run on both,
+  and fail when they disagree.
 - **The result of a spin is decided by the library, before the wheel is animated.** The
   interface only shows it.
 - **The return to player can never exceed the RTP of the game definition.** Multipliers are
