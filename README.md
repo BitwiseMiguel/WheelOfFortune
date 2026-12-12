@@ -9,7 +9,8 @@ A Wheel of Fortune game in two parts:
 | Delivered as | `.dll` (Windows), `.so` (Linux), `.dylib` (macOS) | `py/main.py` |
 | Random numbers | [Alelus](https://github.com/BitwiseMiguel/Alelus), through the class `wof::RNG` | none: every result comes from the library |
 
-The library has a plain C API, so the interface could also be written in another language.
+The library has a plain C API ([reference](docs/api-reference.md)), so the interface could
+also be written in another language.
 
 ## How the game works
 
@@ -105,7 +106,7 @@ cpp/games/               one file per game definition (MysticWheel.cpp)
 cpp/tests/               C++ tests (Catch2)
 cpp/external/alelus/     a copy of Alelus 0.1.0, with its own license
 py/                      the Python interface (main.py) and its tests (py/tests/)
-docs/                    API reference (coming with the C API)
+docs/                    API reference of the C library (api-reference.md)
 ```
 
 All text files use Windows line endings (CRLF). `.gitattributes` keeps them that way on every
