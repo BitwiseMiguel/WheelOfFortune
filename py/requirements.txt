@@ -1,0 +1,4 @@
+# The Python packages the game needs:  py -m pip install -r py/requirements.txt
+customtkinter>=5.2  # the window (tested with 5.2.2 and 6.0.0)
+pillow>=10.0       # the logo on the opening screen
+pytest>=7.0        # the tests (make pytest)

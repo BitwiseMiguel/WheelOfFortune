@@ -78,13 +78,19 @@ tell you whether the new generator behaves as the game expects. See
 
 You need a C++20 compiler and GNU `make`. Tested with g++ 13 on Linux; the Makefile also
 supports clang++, macOS, and MinGW on Windows (MSYS2 or Git Bash). The interface needs
-Python 3.10+. `clang-format` is optional, for `make format`.
+Python 3.10+ (64-bit, like the library) and the packages in `py/requirements.txt`:
+
+```sh
+python3 -m pip install -r py/requirements.txt   # on Windows: py -m pip install ...
+```
+
+`clang-format` is optional, for `make format`.
 
 ```sh
 make             # build the game library: build/debug/MysticWheel_v1.0.so (.dll, .dylib)
 make tests       # build and run the C++ tests
 make pytest      # run the Python tests against the library
-make run         # build the library and start the game
+make run         # build the library and start the game (python py/main.py --help)
 make format      # format every C++ source file
 make clean       # delete build/
 make help        # all targets and options
@@ -99,6 +105,7 @@ make tests WERROR=1          # warnings are errors
 make tests SANITIZE=1        # check for memory errors and undefined behaviour (Linux, macOS)
 make tests CXX=clang++       # another compiler
 make tests T="[rng]"         # only the tests with a tag or name
+make run PYTHON=py           # another Python (on Windows, the py launcher)
 ```
 
 The library needs nothing else at run time. On Windows the C++ runtime is linked into the
