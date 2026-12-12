@@ -40,6 +40,13 @@ All of this is integer arithmetic: sizes in millionths of a degree (a wheel tota
 360,000,000), multipliers in hundredths, money in cents. No floating-point rounding decides
 any amount.
 
+The player starts with €1,000.00 of virtual money, back to €1,000.00 whenever the balance
+falls below €1.00. Each round is decided and saved before the wheel is animated, in one step
+(bets out, winnings in), so closing the game mid-spin changes nothing. The balance is kept
+outside the repository, in `%APPDATA%\WheelOfFortune\balance.json` on Windows,
+`~/Library/Application Support/WheelOfFortune/` on macOS and `~/.local/share/WheelOfFortune/`
+on Linux: delete that file to start again.
+
 A game is defined in one file, `cpp/games/<Name>.cpp`: its RTP, the smallest and largest
 multiplier, and how many sectors a wheel may have. An invalid definition (for example one
 where no wheel can respect the multiplier limits) stops the build.
