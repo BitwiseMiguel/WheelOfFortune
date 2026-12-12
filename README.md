@@ -108,6 +108,10 @@ make tests T="[rng]"         # only the tests with a tag or name
 make run PYTHON=py           # another Python (on Windows, the py launcher)
 ```
 
+To work on the interface without a C++ compiler, `python3 py/main.py --mock` plays with a
+pure-Python stand-in that follows the rules of MysticWheel. Its random numbers are
+predictable, so it is for development only, and the window title says "(mock)".
+
 The library needs nothing else at run time. On Windows the C++ runtime is linked into the
 `.dll`, so there is no `libstdc++-6.dll` or `libgcc_s_seh-1.dll` to ship next to it.
 
@@ -119,7 +123,10 @@ cpp/src/                 library sources; rng.cpp is the only file to change for
 cpp/games/               one file per game definition (MysticWheel.cpp)
 cpp/tests/               C++ tests (Catch2)
 cpp/external/alelus/     a copy of Alelus 0.1.0, with its own license
-py/                      the Python interface (main.py) and its tests (py/tests/)
+py/main.py               starts the game (python py/main.py --help)
+py/wof/                  the Python package: the library binding, the balance, a round
+py/wof/gui/              the game window (customtkinter)
+py/tests/                Python tests (pytest)
 docs/                    API reference of the C library (api-reference.md)
 ```
 

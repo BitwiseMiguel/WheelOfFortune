@@ -18,13 +18,19 @@ import tkinter  # noqa: E402
 from wof.gui import App, geometry  # noqa: E402
 
 
-@pytest.fixture
-def make_app(library, tmp_path):
-    """Opens hidden game windows (skips the test without a display) and closes them after."""
+@pytest.fixture(scope="session")
+def display() -> None:
+    """Skips the window tests without a display. Checked once: every Tk window starts a new
+    Tcl interpreter, and on Windows each one reads Tcl's files again from disk."""
     try:
         tkinter.Tk().destroy()
-    except tkinter.TclError:
-        pytest.skip("no display")
+    except tkinter.TclError as error:
+        pytest.skip(f"no display ({error})")
+
+
+@pytest.fixture
+def make_app(display, library, tmp_path):
+    """Opens hidden game windows and closes them after the test."""
     windows = []
 
     def make(seed: int = 21, spin_seconds: float = 0.05, path=None) -> App:
